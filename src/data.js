@@ -219,6 +219,13 @@ export const projects = [
     type: "MoHESR Admin Panel",
   },
   {
+    title: "Credo Practice",
+    url: "https://credo-practice.vercel.app/login",
+    img: 38,
+    category: "React",
+    type: "Credo Practice",
+  },
+  {
     title: "Bakery",
     url: "https://billing-system-web-cloud.vercel.app/",
     img: 30,
@@ -232,13 +239,13 @@ export const projects = [
     category: "React",
     type: "NFT Marketplace",
   },
-  {
-    title: "Callit",
-    url: "https://callit.jump.trade",
-    img: 11,
-    category: "React",
-    type: "Web3 Game",
-  },
+  // {
+  //   title: "Callit",
+  //   url: "https://callit.jump.trade",
+  //   img: 11,
+  //   category: "React",
+  //   type: "Web3 Game",
+  // },
   {
     title: "Worktual",
     url: "https://worktual.co.uk",
