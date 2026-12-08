@@ -1,5 +1,5 @@
-import SectionHeading from './SectionHeading.jsx'
-import { services } from '../data.js'
+import SectionHeading from "./SectionHeading.jsx";
+import { services } from "../data.js";
 
 export default function Services() {
   return (
@@ -8,7 +8,7 @@ export default function Services() {
         <SectionHeading center eyebrow="What I do" title="How I can help" />
         <div className="row g-4">
           {services.map((s, i) => (
-            <div className="col-md-6 col-lg-3" key={s.title}>
+            <div className="col-md-6 col-lg-6" key={s.title}>
               <div className={`service-card reveal reveal-delay-${i % 3}`}>
                 <span className="icon-box icon-box--lg">
                   <i className={`bi ${s.icon}`} />
@@ -21,5 +21,5 @@ export default function Services() {
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -33,7 +33,7 @@ export const profile = {
 export const stats = [
   { value: "10+", label: "Years building for the web" },
   { value: "100+", label: "Websites delivered" },
-  { value: "28", label: "Live projects showcased" },
+  { value: "30+", label: "Live projects showcased" },
 ];
 
 export const about = [
