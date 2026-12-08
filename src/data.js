@@ -220,7 +220,7 @@ export const projects = [
   },
   {
     title: "Credo Practice",
-    url: "https://credo-practice.vercel.app/login",
+    url: "https://credo-practice.vercel.app/",
     img: 38,
     category: "React",
     type: "Credo Practice",
