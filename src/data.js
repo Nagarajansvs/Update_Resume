@@ -205,6 +205,13 @@ export const experience = [
 // category: 'React' | 'HTML' | 'WordPress'
 export const projects = [
   {
+    title: "Neesoft Solutions",
+    url: "https://www.neesoft.com/",
+    img: 39,
+    category: "React",
+    type: "Corporate Website",
+  },
+  {
     title: "UKETA",
     url: "https://uketa.vfsglobal.com/forms/UKETA/",
     // url: "https://uat.mioot.com/uatmioot/uidesign/React/UKETA/",
@@ -252,12 +259,19 @@ export const projects = [
     type: "IFAL Form",
   },
   {
-    title: "React Base Form",
+    title: "React Base Admin Form",
     url: "https://uat.mioot.com/uatmioot/uidesign/React/Nee_Base/admin/camp",
     img: 36,
     category: "React",
-    type: "React Base Form",
+    type: "React Base Admin Form",
   },
+  // {
+  //   title: "React Base Form",
+  //   url: "https://uat.mioot.com/uatmioot/uidesign/React/Nee_Base/admin/camp",
+  //   img: 40,
+  //   category: "React",
+  //   type: "React Base Form",
+  // },
   {
     title: "MoHESR Admin Panel",
     url: "https://uat.mioot.com/uatmioot/uidesign/React/MoHESR_QRS/admin/login",
