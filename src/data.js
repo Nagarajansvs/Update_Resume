@@ -276,7 +276,7 @@ export const projects = [
     title: "Mioot",
     url: "https://mioot.com/",
     img: 41,
-    category: "Html",
+    category: "HTML",
     type: "Mioot",
   },
   {
