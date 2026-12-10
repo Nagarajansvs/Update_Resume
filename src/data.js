@@ -265,13 +265,13 @@ export const projects = [
     category: "React",
     type: "React Base Admin Form",
   },
-  // {
-  //   title: "React Base Form",
-  //   url: "https://uat.mioot.com/uatmioot/uidesign/React/Nee_Base/admin/camp",
-  //   img: 40,
-  //   category: "React",
-  //   type: "React Base Form",
-  // },
+  {
+    title: "React Base Form",
+    url: "https://uat.mioot.com/uatmioot/uidesign/React/Nee_Base/form2/",
+    img: 40,
+    category: "React",
+    type: "React Base Form",
+  },
   {
     title: "MoHESR Admin Panel",
     url: "https://uat.mioot.com/uatmioot/uidesign/React/MoHESR_QRS/admin/login",
