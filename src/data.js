@@ -273,6 +273,13 @@ export const projects = [
     type: "React Base Form",
   },
   {
+    title: "Mioot",
+    url: "https://mioot.com/",
+    img: 41,
+    category: "Html",
+    type: "Mioot",
+  },
+  {
     title: "MoHESR Admin Panel",
     url: "https://uat.mioot.com/uatmioot/uidesign/React/MoHESR_QRS/admin/login",
     img: 37,
