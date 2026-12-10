@@ -205,6 +205,20 @@ export const experience = [
 // category: 'React' | 'HTML' | 'WordPress'
 export const projects = [
   {
+    title: "Credo Practice",
+    url: "https://credo-practice.vercel.app/",
+    img: 38,
+    category: "React",
+    type: "Credo Practice",
+  },
+  {
+    title: "Bakery",
+    url: "https://billing-system-web-cloud.vercel.app/",
+    img: 30,
+    category: "React",
+    type: "Bakery Website",
+  },
+  {
     title: "Neesoft Solutions",
     url: "https://www.neesoft.com/",
     img: 39,
@@ -285,20 +299,6 @@ export const projects = [
     img: 37,
     category: "React",
     type: "MoHESR Admin Panel",
-  },
-  {
-    title: "Credo Practice",
-    url: "https://credo-practice.vercel.app/",
-    img: 38,
-    category: "React",
-    type: "Credo Practice",
-  },
-  {
-    title: "Bakery",
-    url: "https://billing-system-web-cloud.vercel.app/",
-    img: 30,
-    category: "React",
-    type: "Bakery Website",
   },
   {
     title: "Jump.trade",
