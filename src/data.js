@@ -212,6 +212,13 @@ export const projects = [
     type: "Credo Practice",
   },
   {
+    title: "Job Portal",
+    url: "https://client-two-eosin-39.vercel.app/login",
+    img: 42,
+    category: "React",
+    type: "Job Portal",
+  },
+  {
     title: "Bakery",
     url: "https://billing-system-web-cloud.vercel.app/",
     img: 30,
