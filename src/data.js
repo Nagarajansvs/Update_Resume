@@ -105,6 +105,7 @@ export const experience = [
     points: [
       "Develop responsive, user-friendly web applications using HTML5, CSS3, Bootstrap 5,JavaScript and React with reusable components.",
       "Convert HTML, Adobe XD and PHP-based designs into React.",
+      "Use AI coding assistants (Claude, GitHub Copilot) for UI design, React development and debugging, built and deployed personal full stack projects using AI-assisted workflows.",
       "Build form pages, admin dashboards, landing pages and HTML email templates.",
       "Build and integrate basic REST APIs and third-party services.",
       "Work with MongoDB and MySQL to store, retrieve and manage application data.",
