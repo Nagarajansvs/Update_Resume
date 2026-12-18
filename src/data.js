@@ -220,6 +220,13 @@ export const projects = [
     type: "Job Portal",
   },
   {
+    title: "Client Help Desk Portal",
+    url: "https://client-help.vercel.app/login",
+    img: 43,
+    category: "React",
+    type: "Client Help Desk Portal",
+  },
+  {
     title: "Bakery",
     url: "https://billing-system-web-cloud.vercel.app/",
     img: 30,
