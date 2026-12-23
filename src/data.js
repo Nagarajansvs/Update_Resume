@@ -227,6 +227,13 @@ export const projects = [
     type: "Client Help Desk Portal",
   },
   {
+    title: "Yummyshub",
+    url: "https://yummyshub.vercel.app/",
+    img: 44,
+    category: "React",
+    type: "Yummyshub",
+  },
+  {
     title: "Bakery",
     url: "https://billing-system-web-cloud.vercel.app/",
     img: 30,
