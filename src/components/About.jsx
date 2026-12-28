@@ -3,13 +3,12 @@ import { profile, about, education } from "../data.js";
 
 const facts = [
   {
-    icon: "bi-person",
     label: "Name",
     value: `${profile.firstName} ${profile.lastName}`,
   },
-  { icon: "bi-geo-alt", label: "Location", value: profile.location },
-  { icon: "bi-translate", label: "Languages", value: profile.languages },
-  { icon: "bi-briefcase", label: "Freelance", value: profile.freelance },
+  { label: "Location", value: profile.location },
+  { label: "Languages", value: profile.languages },
+  { label: "Freelance", value: profile.freelance },
 ];
 
 export default function About() {
@@ -18,10 +17,9 @@ export default function About() {
       <div className="container">
         <div className="row g-5">
           <div className="col-lg-5">
-            <SectionHeading
-              eyebrow="About me"
-              title="From pixel-perfect pages to full stack apps."
-            />
+            <div className="sticky-lg">
+              <SectionHeading title="From pixel-perfect pages to full stack apps." />
+            </div>
           </div>
 
           <div className="col-lg-7">
@@ -33,30 +31,23 @@ export default function About() {
               ))}
             </div>
 
-            <div className="row g-3 mt-2 reveal">
+            <dl className="facts fx-card reveal">
               {facts.map((f) => (
-                <div className="col-sm-6" key={f.label}>
-                  <div className="fact">
-                    <i className={`bi ${f.icon}`} />
-                    <div>
-                      <small>{f.label}</small>
-                      <span>{f.value}</span>
-                    </div>
-                  </div>
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
 
-            <h3 className="sub-title mt-5 reveal">
-              <i className="bi bi-mortarboard me-2" /> Education
-            </h3>
-            <div className="row g-3 reveal">
+            <div>
+              <h3 className="sub-title reveal">Education</h3>
               {education.map((e) => (
-                <div className="col-md-12" key={e.degree}>
-                  <div className="card-soft h-100">
-                    <span className="mono-label">{e.years}</span>
-                    <h4 className="card-title-sm mt-2">{e.degree}</h4>
-                    <p className="text-muted-soft mb-0">{e.school}</p>
+                <div className="edu fx-card reveal" key={e.degree}>
+                  <span className="edu-years">{e.years}</span>
+                  <div>
+                    <h4>{e.degree}</h4>
+                    <p>{e.school}</p>
                   </div>
                 </div>
               ))}

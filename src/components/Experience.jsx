@@ -5,47 +5,37 @@ export default function Experience() {
   return (
     <section id="experience" className="section">
       <div className="container">
-        <div className="row g-5">
-          <div className="col-lg-4">
-            <div className="sticky-lg">
-              <SectionHeading
-                eyebrow="Experience"
-                title="Where I’ve worked"
-                text="10+ years with product companies and agencies in Chennai — crypto, NFT, real estate, education and marketing."
-              />
-            </div>
+        <SectionHeading
+          title="Where I’ve worked"
+          text="10+ years with product companies and agencies in Chennai — crypto, NFT, real estate, education and marketing."
+        />
+        <div className="jobs-wrap">
+          <div className="jobs-rail" aria-hidden="true">
+            <i />
           </div>
-
-          <div className="col-lg-8">
-            <ol className="timeline">
-              {experience.map((job) => (
-                <li className="timeline-item reveal" key={job.company + job.period}>
-                  <div className="timeline-dot" />
-                  <div className="timeline-card">
-                    <div className="d-flex flex-wrap justify-content-between gap-2 align-items-start">
-                      <div>
-                        <h3 className="card-title-md">{job.role}</h3>
-                        <p className="company">
-                          {job.company} <span>· {job.place}</span>
-                        </p>
-                      </div>
-                      <span className="mono-label period">{job.period}</span>
-                    </div>
-                    <ul className="job-points">
-                      {job.points.map((p) => (
-                        <li key={p}>{p}</li>
-                      ))}
-                    </ul>
-                    <div className="d-flex flex-wrap gap-2">
-                      {job.tags.map((t) => (
-                        <span className="chip" key={t}>{t}</span>
-                      ))}
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <ol className="jobs">
+            {experience.map((job) => (
+              <li className="job" key={job.company + job.period}>
+                <div className="period reveal">{job.period}</div>
+                <div className="job-card fx-card reveal">
+                  <h3>{job.role}</h3>
+                  <p className="company">
+                    {job.company} <span>· {job.place}</span>
+                  </p>
+                  <ul className="job-points">
+                    {job.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                  <ul className="job-tags">
+                    {job.tags.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

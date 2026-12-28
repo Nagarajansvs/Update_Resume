@@ -1,25 +1,29 @@
 import { useEffect } from 'react'
 
 // Adds `.is-visible` to every `.reveal` element when it scrolls into view.
+// Also picks up elements added later (project filters, "Load more").
 export default function useReveal() {
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal')
-    if (!('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('is-visible'))
-      return
-    }
+    const show = (el) => el.classList.add('is-visible')
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-visible')
-            io.unobserve(e.target)
-          }
+          if (!e.isIntersecting) return
+          show(e.target)
+          io.unobserve(e.target)
         })
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { rootMargin: '0px 0px -70px 0px' }
     )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
+    const scan = () =>
+      document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => io.observe(el))
+
+    scan()
+    const mo = new MutationObserver(scan)
+    mo.observe(document.getElementById('root'), { childList: true, subtree: true })
+    return () => {
+      io.disconnect()
+      mo.disconnect()
+    }
   }, [])
 }

@@ -20,12 +20,11 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section contact">
       <div className="container">
-        <div className="contact-panel reveal">
+        <div className="reveal">
           <div className="row g-5">
             <div className="col-lg-5">
-              <span className="eyebrow eyebrow--light">Contact</span>
               <h2 className="contact-title">Let’s build something together.</h2>
               <p className="contact-text">
                 I’m open to full-time roles, freelance projects and collaborations. Drop a message —
@@ -35,30 +34,21 @@ export default function Contact() {
               <div className="contact-links">
                 <a href={`mailto:${profile.email}`}>
                   <i className="bi bi-envelope" />
-                  <span>
-                    <small>Email</small>
-                    {profile.email}
-                  </span>
+                  <span>{profile.email}</span>
                 </a>
                 <a href={`tel:${profile.phoneRaw}`}>
                   <i className="bi bi-telephone" />
-                  <span>
-                    <small>Phone</small>
-                    {profile.phone}
-                  </span>
+                  <span>{profile.phone}</span>
                 </a>
                 <a href={profile.linkedin} target="_blank" rel="noreferrer">
                   <i className="bi bi-linkedin" />
-                  <span>
-                    <small>LinkedIn</small>
-                    nagarajan-v
-                  </span>
+                  <span>nagarajan-v</span>
                 </a>
               </div>
             </div>
 
             <div className="col-lg-7">
-              <form className="contact-form" onSubmit={handleSubmit}>
+              <form onSubmit={handleSubmit}>
                 <div className="row g-3">
                   <div className="col-md-6">
                     <label htmlFor="name" className="form-label">Your name</label>
@@ -73,7 +63,7 @@ export default function Contact() {
                     <textarea id="message" name="message" rows="5" className="form-control" required value={form.message} onChange={update} />
                   </div>
                   <div className="col-12 d-flex flex-wrap align-items-center gap-3">
-                    <button type="submit" className="btn btn-accent btn-lg-pill">
+                    <button type="submit" className="btn btn-light-pill">
                       Send message <i className="bi bi-send ms-2" />
                     </button>
                     {sent && (

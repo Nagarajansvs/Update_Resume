@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import CountUp from "./CountUp.jsx";
 import { profile, stats, asset } from "../data.js";
 
 function useTyped(words, speed = 85, pause = 1600) {
@@ -31,33 +32,25 @@ export default function Hero() {
 
   return (
     <section id="home" className="hero">
-      <div className="hero-grid-bg" aria-hidden="true" />
-      <div className="container position-relative">
-        <div className="row align-items-center g-5">
-          <div className="col-lg-7 reveal">
-            <span className="status-pill">
-              <span className="dot" /> Open to new opportunities
-            </span>
-
-            <h1 className="hero-title">
-              Hi, I’m {profile.short}.
-              <span className="d-block text-muted-strong">{profile.role}</span>
-            </h1>
-
+      <div className="container">
+        <div className="hero-main">
+          <div className="reveal">
+            <p className="hero-status">Open to new opportunities</p>
+            <h1 className="hero-title">Hi, I’m {profile.short}.</h1>
+            <p className="hero-role">{profile.role}</p>
             <p className="hero-typed">
-              I build <span className="typed">{typed}</span>
+              I build {typed}
               <span className="caret" aria-hidden="true" />
             </p>
-
             <p className="hero-lead">{profile.intro}</p>
 
-            <div className="d-flex flex-wrap gap-3 mt-4">
-              <a href="#projects" className="btn btn-accent btn-lg-pill">
-                View my work <i className="bi bi-arrow-right ms-2" />
+            <div className="hero-actions">
+              <a href="#projects" className="btn btn-accent">
+                View my work
               </a>
               <a
                 href={asset(profile.resume)}
-                className="btn btn-outline-pill btn-lg-pill"
+                className="btn btn-line"
                 download
               >
                 <i className="bi bi-download me-2" /> Download CV
@@ -86,51 +79,26 @@ export default function Hero() {
               <a href={`mailto:${profile.email}`} aria-label="Email">
                 <i className="bi bi-envelope" />
               </a>
-              <span className="hero-location">
+              <span>
                 <i className="bi bi-geo-alt me-1" /> {profile.location}
               </span>
             </div>
           </div>
 
-          <div className="col-lg-5 reveal reveal-delay-1">
-            <div className="hero-visual">
-              <div className="hero-photo">
-                <img
-                  src={asset(profile.photo)}
-                  alt={profile.short}
-                  width="440"
-                  height="440"
-                />
-              </div>
-              <div className="float-card float-card--code">
-                <span className="code-dot" />
-                <span className="code-dot" />
-                <span className="code-dot" />
-                <pre>
-                  <code>
-                    <span className="tok-k">const</span> stack = [<br />
-                    {"  "}
-                    <span className="tok-s">'React'</span>,{" "}
-                    <span className="tok-s">'Node'</span>,<br />
-                    {"  "}
-                    <span className="tok-s">'Express'</span>,{" "}
-                    <span className="tok-s">'MongoDB'</span>
-                    <br />]
-                  </code>
-                </pre>
-              </div>
-              <div className="float-card float-card--exp">
-                <strong>10+</strong>
-                <span>years on the web</span>
-              </div>
-            </div>
+          <div className="hero-photo reveal">
+            <img
+              src={asset(profile.photo)}
+              alt={profile.short}
+              width="560"
+              height="560"
+            />
           </div>
         </div>
 
         <div className="hero-stats reveal">
           {stats.map((s) => (
             <div key={s.label} className="hero-stat">
-              <strong>{s.value}</strong>
+              <CountUp value={s.value} />
               <span>{s.label}</span>
             </div>
           ))}

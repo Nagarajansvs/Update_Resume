@@ -1,7 +1,6 @@
-export default function SectionHeading({ eyebrow, title, text, center = false }) {
+export default function SectionHeading({ title, text }) {
   return (
-    <div className={`section-heading reveal ${center ? 'text-center mx-auto' : ''}`}>
-      <span className="eyebrow">{eyebrow}</span>
+    <div className="section-heading reveal">
       <h2>{title}</h2>
       {text && <p>{text}</p>}
     </div>

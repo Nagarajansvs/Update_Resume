@@ -5,14 +5,12 @@ export default function Services() {
   return (
     <section id="services" className="section">
       <div className="container">
-        <SectionHeading center eyebrow="What I do" title="How I can help" />
-        <div className="row g-4">
+        <SectionHeading title="How I can help" />
+        <div className="services">
           {services.map((s, i) => (
-            <div className="col-md-6 col-lg-6" key={s.title}>
-              <div className={`service-card reveal reveal-delay-${i % 3}`}>
-                <span className="icon-box icon-box--lg">
-                  <i className={`bi ${s.icon}`} />
-                </span>
+            <div className="service fx-card reveal" key={s.title} style={{ "--d": `${(i % 2) * 0.12}s` }}>
+              <i className={`bi ${s.icon}`} aria-hidden="true" />
+              <div>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </div>

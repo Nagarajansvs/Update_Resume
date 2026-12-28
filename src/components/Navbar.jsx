@@ -38,8 +38,7 @@ export default function Navbar() {
     <header className={`site-nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
       <nav className="container d-flex align-items-center justify-content-between">
         <a href="#home" className="brand" onClick={() => setOpen(false)}>
-          <span className="brand-mark">NV</span>
-          <span className="brand-name">{profile.short}</span>
+          {profile.short}
         </a>
 
         <ul className="nav-links">
@@ -55,7 +54,7 @@ export default function Navbar() {
             </li>
           ))}
           <li className="d-lg-none mt-2">
-            <a href={asset(profile.resume)} className="btn btn-dark-pill w-100" download>
+            <a href={asset(profile.resume)} className="btn btn-accent w-100" download>
               <i className="bi bi-download me-2" />
               Resume
             </a>
@@ -63,7 +62,7 @@ export default function Navbar() {
         </ul>
 
         <div className="d-flex align-items-center gap-2">
-          <a href={asset(profile.resume)} className="btn btn-dark-pill d-none d-lg-inline-flex" download>
+          <a href={asset(profile.resume)} className="btn btn-line btn-sm-pill d-none d-lg-inline-flex" download>
             <i className="bi bi-download me-2" />
             Resume
           </a>
