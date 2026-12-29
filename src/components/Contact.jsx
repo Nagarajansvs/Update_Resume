@@ -133,7 +133,7 @@ export default function Contact() {
                       value={form.website}
                       onChange={update}
                     />
-                    <div className="col-12 d-flex flex-wrap align-items-center gap-3">
+                    <div className="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3">
                       <button
                         type="submit"
                         className="btn btn-light-pill"
