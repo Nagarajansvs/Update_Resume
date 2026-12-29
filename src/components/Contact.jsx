@@ -2,24 +2,43 @@ import { useState } from "react";
 import KineticText from "./KineticText.jsx";
 import { profile } from "../data.js";
 
-// No backend needed: the form opens the visitor's email app with the
-// message pre-filled. To receive messages directly instead, swap
-// handleSubmit for a service like Formspree / EmailJS, or your own
-// Node.js + Express endpoint.
+const EMPTY_FORM = { name: "", email: "", message: "", website: "" };
+
+// Posts the form to /api/contact (api/contact.js), which sends the email
+// over SMTP with Nodemailer.
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [error, setError] = useState("");
 
-  const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const update = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+    if (status !== "idle") setStatus("idle");
+  };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio enquiry from ${form.name}`);
-    const body = encodeURIComponent(
-      `${form.message}\n\n— ${form.name} (${form.email})`,
-    );
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setSent(true);
+    if (status === "sending") return;
+    setStatus("sending");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || "Could not send your message.");
+      }
+      setForm(EMPTY_FORM);
+      setStatus("sent");
+    } catch (err) {
+      setError(
+        err instanceof TypeError ? "Could not send your message." : err.message,
+      );
+      setStatus("error");
+    }
   };
 
   return (
@@ -65,6 +84,8 @@ export default function Contact() {
                         name="name"
                         className="form-control"
                         required
+                        maxLength={100}
+                        disabled={status === "sending"}
                         value={form.name}
                         onChange={update}
                       />
@@ -79,6 +100,8 @@ export default function Contact() {
                         type="email"
                         className="form-control"
                         required
+                        maxLength={200}
+                        disabled={status === "sending"}
                         value={form.email}
                         onChange={update}
                       />
@@ -93,20 +116,50 @@ export default function Contact() {
                         rows="5"
                         className="form-control"
                         required
+                        maxLength={5000}
+                        disabled={status === "sending"}
                         value={form.message}
                         onChange={update}
                       />
                     </div>
+                    {/* Spam trap: hidden from people, bots fill it in */}
+                    <input
+                      type="text"
+                      name="website"
+                      className="d-none"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      value={form.website}
+                      onChange={update}
+                    />
                     <div className="col-12 d-flex flex-wrap align-items-center gap-3">
-                      <button type="submit" className="btn btn-light-pill">
-                        Send message <i className="bi bi-send ms-2" />
+                      <button
+                        type="submit"
+                        className="btn btn-light-pill"
+                        disabled={status === "sending"}
+                      >
+                        {status === "sending" ? "Sending…" : "Send message"}{" "}
+                        <i className="bi bi-send ms-2" />
                       </button>
-                      {sent && (
-                        <small className="form-note">
-                          <i className="bi bi-check-circle me-1" /> Your email
-                          app should open now.
-                        </small>
-                      )}
+                      <small className="form-note" role="status">
+                        {status === "sent" && (
+                          <>
+                            <i className="bi bi-check-circle me-1" /> Message
+                            sent. Thank you!
+                          </>
+                        )}
+                        {status === "error" && (
+                          <>
+                            <i className="bi bi-exclamation-circle me-1" />{" "}
+                            {error} You can also email{" "}
+                            <a href={`mailto:${profile.email}`}>
+                              {profile.email}
+                            </a>
+                            .
+                          </>
+                        )}
+                      </small>
                     </div>
                   </div>
                 </form>
