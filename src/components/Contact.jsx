@@ -144,14 +144,14 @@ export default function Contact() {
                       </button>
                       <small className="form-note" role="status">
                         {status === "sent" && (
-                          <>
+                          <span className="success_message_alert">
                             <i className="bi bi-check-circle me-1" /> Message
                             sent. Thank you!
-                          </>
+                          </span>
                         )}
                         {status === "error" && (
                           <>
-                            <i className="bi bi-exclamation-circle me-1 success_message_alert" />{" "}
+                            <i className="bi bi-exclamation-circle me-1" />{" "}
                             {error} You can also email{" "}
                             <a href={`mailto:${profile.email}`}>
                               {profile.email}
