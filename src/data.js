@@ -18,7 +18,8 @@ export const profile = {
   github: "https://github.com/Nagarajansvs",
   languages: "Tamil, English",
   freelance: "Available",
-  resume: "resume/Nagarajan_Resume.pdf",
+  resume: "resume/Nagarajan-Resume.pdf",
+  coverLetter: "resume/Nagarajan-Cover-Letter.pdf",
   photo: "profile.webp",
   typedWords: [
     "React interfaces",
