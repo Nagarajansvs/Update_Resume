@@ -151,7 +151,7 @@ export default function Contact() {
                         )}
                         {status === "error" && (
                           <>
-                            <i className="bi bi-exclamation-circle me-1" />{" "}
+                            <i className="bi bi-exclamation-circle me-1 success_message_alert" />{" "}
                             {error} You can also email{" "}
                             <a href={`mailto:${profile.email}`}>
                               {profile.email}
