@@ -1,5 +1,7 @@
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
+import KineticStrip from './components/KineticStrip.jsx'
+import Parallax from './components/Parallax.jsx'
 import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
 import Experience from './components/Experience.jsx'
@@ -15,10 +17,12 @@ export default function App() {
   useScrollEffects()
   return (
     <>
+      <Parallax />
       <div className="scroll-progress" aria-hidden="true" />
       <Navbar />
       <main>
         <Hero />
+        <KineticStrip />
         <About />
         <Skills />
         <Experience />

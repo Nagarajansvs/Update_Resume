@@ -31,6 +31,22 @@ export const profile = {
     "I build fast, responsive and user-friendly web applications with React — and I’m growing into the full stack with Node.js and databases.",
 };
 
+// Labels that orbit the photo in the 3D hero
+export const heroTech = [
+  "React",
+  "JavaScript",
+  "HTML5",
+  "CSS3",
+  "Node.js",
+  "Figma",
+];
+
+// Large scrolling type below the hero
+export const kineticRows = [
+  ["React interfaces", "Responsive websites", "Design to code"],
+  ["Landing pages", "Email templates", "Admin dashboards"],
+];
+
 export const stats = [
   { value: "10+", label: "Years building for the web" },
   { value: "100+", label: "Websites delivered" },
@@ -207,6 +223,13 @@ export const experience = [
 // category: 'React' | 'HTML' | 'WordPress'
 export const projects = [
   {
+    title: "Yummy's Cloud Kitchen",
+    url: "https://yummyshub.vercel.app/",
+    img: 44,
+    category: "React",
+    type: "Cloud Kitchen",
+  },
+  {
     title: "Credo Practice",
     url: "https://credo-practice.vercel.app/",
     img: 38,
@@ -227,13 +250,7 @@ export const projects = [
     category: "React",
     type: "Client Help Desk Portal",
   },
-  {
-    title: "Cloud Kitchen",
-    url: "https://yummyshub.vercel.app/",
-    img: 44,
-    category: "React",
-    type: "Cloud Kitchen",
-  },
+
   {
     title: "Bakery",
     url: "https://billing-system-web-cloud.vercel.app/",

@@ -11,6 +11,7 @@ export default function Skills() {
           title="My toolkit"
           text="Strong on the frontend, growing on the backend — here’s an honest look at where I am today."
         />
+        <div className="skill-bento">
         {skillGroups.map((g) => (
           <div className="skill-group fx-card reveal" key={g.title}>
             <h3>
@@ -32,6 +33,7 @@ export default function Skills() {
             </ul>
           </div>
         ))}
+        </div>
       </div>
     </section>
   )

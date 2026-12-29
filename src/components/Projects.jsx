@@ -49,10 +49,10 @@ export default function Projects() {
           ))}
         </div>
 
-        <div className="row g-4">
+        <div className="project-bento">
           {shown.map((p, i) => (
             <div
-              className="col-md-6 col-lg-3 reveal"
+              className={`reveal ${i % PAGE === 0 ? "is-featured" : ""}`}
               key={p.title}
               style={{ "--d": `${(i % 3) * 0.1}s` }}
             >

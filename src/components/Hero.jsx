@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import CountUp from "./CountUp.jsx";
+import HeroScene from "./HeroScene.jsx";
+import KineticText from "./KineticText.jsx";
 import { profile, stats, asset } from "../data.js";
 
 function useTyped(words, speed = 85, pause = 1600) {
@@ -34,9 +36,11 @@ export default function Hero() {
     <section id="home" className="hero">
       <div className="container">
         <div className="hero-main">
-          <div className="reveal">
+          <div className="hero-copy reveal">
             <p className="hero-status">Open to new opportunities</p>
-            <h1 className="hero-title">Hi, I’m {profile.short}.</h1>
+            <h1 className="hero-title">
+              <KineticText text={`Hi, I’m ${profile.short}.`} by="letter" />
+            </h1>
             <p className="hero-role">{profile.role}</p>
             <p className="hero-typed">
               I build {typed}
@@ -85,14 +89,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="hero-photo reveal">
-            <img
-              src={asset(profile.photo)}
-              alt={profile.short}
-              width="560"
-              height="560"
-            />
-          </div>
+          <HeroScene />
         </div>
 
         <div className="hero-stats reveal">
