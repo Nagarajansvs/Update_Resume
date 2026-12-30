@@ -139,7 +139,7 @@ export default function Contact() {
                         className="btn btn-light-pill"
                         disabled={status === "sending"}
                       >
-                        {status === "sending" ? "Sending…" : "Send message"}{" "}
+                        {status === "sending" ? "Sending…" : "Send Message"}{" "}
                         <i className="bi bi-send ms-2" />
                       </button>
                       <small className="form-note" role="status">
