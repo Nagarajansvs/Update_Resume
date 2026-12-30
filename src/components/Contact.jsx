@@ -145,8 +145,9 @@ export default function Contact() {
                       <small className="form-note" role="status">
                         {status === "sent" && (
                           <span className="success_message_alert">
-                            <i className="bi bi-check-circle me-1" /> Message
-                            sent. Thank you!
+                            <i className="bi bi-check-circle me-1" />
+                            Message sent. Thank you!
+                            {/* Thank you! Your application has been submitted. */}
                           </span>
                         )}
                         {status === "error" && (
